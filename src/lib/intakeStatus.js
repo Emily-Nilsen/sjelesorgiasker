@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 
-// Sommerstengt for nye sjelesorgforespørsler i 2026.
-// Stengt f.o.m. 12. juni t.o.m. 20. august. Datoene er angitt i norsk tid
-// (CEST = UTC+2), som gjelder for hele perioden.
-const CLOSED_FROM = Date.UTC(2026, 5, 11, 22, 0, 0) // 12. juni 2026, 00:00 norsk tid
-const CLOSED_UNTIL = Date.UTC(2026, 7, 20, 22, 0, 0) // 21. august 2026, 00:00 norsk tid
+// Julestengt for nye sjelesorgforespørsler 2026/2027.
+// Stengt f.o.m. 17. desember t.o.m. 3. januar. Datoene er angitt i norsk tid
+// (CET = UTC+1), som gjelder for hele perioden.
+// (Forrige periode: sommeren 2026, 12. juni t.o.m. 20. august.)
+const CLOSED_FROM = Date.UTC(2026, 11, 16, 23, 0, 0) // 17. desember 2026, 00:00 norsk tid
+const CLOSED_UNTIL = Date.UTC(2027, 0, 3, 23, 0, 0) // 4. januar 2027, 00:00 norsk tid
 
 export function isIntakeClosed(now = Date.now()) {
   return now >= CLOSED_FROM && now < CLOSED_UNTIL

@@ -14,17 +14,21 @@ it is **never served to visitors** of the website.
 During a configured date range:
 
 - The booking form in the **"Ta kontakt"** section is **removed** and replaced by a
-  notice headed **"Venteliste og inntaksstopp"**. (The form is removed, not just
-  disabled, so it genuinely cannot be submitted.)
+  notice headed **"Ventetid og inntaksstopp"** (summer 2026 used "Venteliste og
+  inntaksstopp"). (The form is removed, not just disabled, so it genuinely cannot
+  be submitted.)
 - A fuchsia **banner** appears at the very top of every page with the same message.
 
 Outside that range, the site behaves exactly as normal: the form is shown and the
 banner is gone. The transition happens **automatically** on the configured dates —
 no deploy is needed for it to switch on or off, as long as the dates are already set.
 
-**Currently configured:** closed from **12 June 2026** through **20 August 2026**
-(both days inclusive), reopening automatically on **21 August 2026**. This was a
-**one-time** closure for summer 2026 (not recurring) at the client's request.
+**Currently configured:** closed from **17 December 2026** through **3 January 2027**
+(both days inclusive), reopening automatically on **4 January 2027**. This is a
+**one-time** Christmas closure (not recurring) at the client's request, with wording
+that mentions "noe ventetid og inntaksstopp nå før jul og i jula".
+
+**History:** summer 2026 — closed 12 June through 20 August 2026, reopened 21 August.
 
 ---
 
@@ -39,8 +43,8 @@ no deploy is needed for it to switch on or off, as long as the dates are already
 
 ### How the dates are stored
 
-Dates are UTC instants chosen to match **Norwegian local time** (CEST, UTC+2, which
-applies all summer). The pattern is `Date.UTC(year, monthIndex, day, hour-2, min)`
+Dates are UTC instants chosen to match **Norwegian local time**. In summer that is
+CEST (UTC+2), and the pattern is `Date.UTC(year, monthIndex, day, hour-2, min)`
 where `monthIndex` is **0-based** (January = 0, June = 5, August = 7).
 
 ```js
@@ -48,6 +52,16 @@ where `monthIndex` is **0-based** (January = 0, June = 5, August = 7).
 const CLOSED_FROM  = Date.UTC(2026, 5, 11, 22, 0, 0)
 // 21 August 2026, 00:00 Norwegian time -> 20 August 22:00 UTC (so 20 Aug is the last closed day)
 const CLOSED_UNTIL = Date.UTC(2026, 7, 20, 22, 0, 0)
+```
+
+In **winter** Norway is on CET (UTC+1), so the pattern is `hour-1` instead. The
+Christmas 2026 closure is stored like this:
+
+```js
+// 17 December 2026, 00:00 Norwegian time -> 16 December 23:00 UTC
+const CLOSED_FROM  = Date.UTC(2026, 11, 16, 23, 0, 0)
+// 4 January 2027, 00:00 Norwegian time   -> 3 January 23:00 UTC (so 3 Jan is the last closed day)
+const CLOSED_UNTIL = Date.UTC(2027, 0, 3, 23, 0, 0)
 ```
 
 `CLOSED_UNTIL` is the **reopening instant** (exclusive). To keep "through the 20th
@@ -101,7 +115,8 @@ const CLOSED_UNTIL = Date.UTC(2026, 8, 15, 22, 0, 0) // closed through 15 Sep 20
 
 (September = month index 8.) Then update the **dates shown in the wording** in
 `src/components/IntakeBanner.jsx` and `src/components/Contact.jsx` so the text matches
-(search for "20. august" and "21. august").
+(search for the dates currently shown — at the time of writing "3. januar" and
+"4. januar").
 
 ### C. Repeat next summer (or any new range) with different dates
 

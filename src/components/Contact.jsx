@@ -84,20 +84,20 @@ export function Contact() {
             {intakeClosed ? (
               <div className="mt-8 rounded-2xl border border-fuchsia-200 bg-fuchsia-50 px-6 py-8 sm:px-10 sm:py-10">
                 <h3 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-                  Venteliste og inntaksstopp
+                  Ventetid og inntaksstopp
                 </h3>
                 <p className="mt-4 text-lg text-stone-600">
-                  Vi har dessverre venteliste og inntaksstopp for tiden. I
-                  perioden{' '}
+                  Vi har dessverre noe ventetid og inntaksstopp nå før jul og i
+                  jula. I perioden{' '}
                   <span className="font-semibold text-stone-900">
-                    12. juni til og med 20. august
+                    17. desember til og med 3. januar
                   </span>{' '}
                   tar vi ikke imot nye forespørsler om sjelesorgsamtaler.
                 </p>
                 <p className="mt-4 text-lg text-stone-600">
-                  Du er hjertelig velkommen til å ta kontakt igjen fra 21.
-                  august. Takk for at du tenker på oss – vi ser frem til å høre
-                  fra deg etter sommeren.
+                  Du er hjertelig velkommen til å ta kontakt igjen fra 4.
+                  januar. Takk for at du tenker på oss – vi ser frem til å høre
+                  fra deg på nyåret.
                 </p>
               </div>
             ) : (
